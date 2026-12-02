@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 from torch import Tensor
+import torch
 
 def rms_norm(x: Tensor, weight: Tensor, eps: float) -> Tensor:
     """Normalize `x` over its last dimension, then scale by `weight`.
@@ -27,11 +28,24 @@ def rms_norm(x: Tensor, weight: Tensor, eps: float) -> Tensor:
     Returns:
         Tensor with the same shape as `x`.
 
-    Open question (decide before the bf16 test): when `x` is bf16, should the
-    mean/rsqrt be computed in fp32 and cast back? The HF reference's choice
-    determines what "matching" means in tests/test_rmsnorm.py::test_rms_norm_bf16.
+    Precision (decided 2026-12-02, same cast points as HF Qwen3RMSNorm):
+        x is cast to fp32; square, mean, +eps, rsqrt and multiply run in fp32;
+        the result is cast back to x's dtype; then it is multiplied by
+        `weight` in that dtype. Reasons: (1) matches HF bit-for-bit in most
+        cases, so bf16 logit diffs come from elsewhere; (2) does not rely on
+        the backend: PyTorch's bf16 .mean() already accumulates in fp32
+        (measured on MPS and CPU), but a naive bf16 running sum of 1024
+        squares loses ~14% when a few channels are ~300 and the rest ~6
+        (small squares round away). Matters if the reduction is ever
+        hand-written (Stage 5). In fp32 the casts are no-ops.
+        x * rsqrt(ms) instead of x / sqrt(ms) (changed 2026-12-02): same math,
+        but the two round differently in the last fp32 bit; a value on a bf16
+        rounding midpoint then lands one bf16 step from HF (found by
+        bench/localize_bf16.py: layer 0 k_norm, 2 elements, which spread to
+        ~half the logits on a 16-token prompt).
     """
     # Compute the root mean square (RMS) of the input tensor along the last dimension
-    denom = eps + (x * x).mean(dim=-1, keepdim=True) # [seq, 1] or [seq, 16, 1] or [seq, 8, 1]
-    rms = denom.sqrt()
-    return (x / rms) * weight
+    x32 = x.to(torch.float32)
+    denom = eps + (x32 * x32).mean(dim=-1, keepdim=True) # [seq, 1] or [seq, 16, 1] or [seq, 8, 1]
+    inv_rms = torch.rsqrt(denom) # 1 / sqrt(denom); multiply instead of divide, same rounding path as HF
+    return (x32 * inv_rms).to(x.dtype) * weight

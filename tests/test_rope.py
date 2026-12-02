@@ -86,7 +86,6 @@ def test_rope_out_of_range_raises(start, seq, device, config):
         apply_rope(x, cos.to(device), sin.to(device), start)
 
 
-@pytest.mark.skip(reason="enable before benchmarking, with the rest of the bf16 tests")
 @pytest.mark.parametrize("heads,seq,start", CASES)
 def test_rope_bf16(heads, seq, start, device, config):
     out, expected = run_case(heads, seq, start, torch.bfloat16, device, config)

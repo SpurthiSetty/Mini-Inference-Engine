@@ -1,0 +1,770 @@
+{
+  "kind": "greedy_agreement",
+  "git_commit": "72d772a",
+  "model": {
+    "repo": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "dtype": "bf16",
+  "device": "mps",
+  "new_tokens": 256,
+  "torch": "2.14.1",
+  "timestamp": "20261202-025230",
+  "summary": {
+    "prompts": 20,
+    "matching": 1
+  },
+  "results": [
+    {
+      "id": "short-0",
+      "bucket": "short",
+      "input_tokens": 27,
+      "match": false,
+      "first_divergence": 61,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 61,
+      "engine_seconds": 14.53,
+      "at_divergence": {
+        "engine_token": 4682,
+        "hf_token": 2971,
+        "engine_top2": {
+          "ids": [
+            4682,
+            2971
+          ],
+          "logits": [
+            24.875,
+            24.75
+          ],
+          "margin": 0.125
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            4682,
+            2971
+          ],
+          "logits": [
+            24.875,
+            24.75
+          ],
+          "margin": 0.125
+        },
+        "hf_margin_with_cache": 0.0,
+        "engine_text": " conditions, such as temperature, precipitation,",
+        "hf_text": " condition, such as temperature, precipitation,"
+      }
+    },
+    {
+      "id": "short-1",
+      "bucket": "short",
+      "input_tokens": 28,
+      "match": false,
+      "first_divergence": 74,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 9,
+      "engine_seconds": 9.54,
+      "at_divergence": {
+        "engine_token": 320,
+        "hf_token": 151667,
+        "engine_top2": {
+          "ids": [
+            320,
+            151667
+          ],
+          "logits": [
+            19.5,
+            19.0
+          ],
+          "margin": 0.5
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            320,
+            151667
+          ],
+          "logits": [
+            19.5,
+            19.0
+          ],
+          "margin": 0.5
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": " (The user is asking for a comparison",
+        "hf_text": "<think>\nOkay, the user is asking"
+      }
+    },
+    {
+      "id": "short-2",
+      "bucket": "short",
+      "input_tokens": 27,
+      "match": false,
+      "first_divergence": 10,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 21,
+      "engine_seconds": 8.87,
+      "at_divergence": {
+        "engine_token": 7046,
+        "hf_token": 334,
+        "engine_top2": {
+          "ids": [
+            7046,
+            334
+          ],
+          "logits": [
+            23.5,
+            23.375
+          ],
+          "margin": 0.125
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            7046,
+            334
+          ],
+          "logits": [
+            23.5,
+            23.375
+          ],
+          "margin": 0.125
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": " greater than 1** that has no",
+        "hf_text": "** that has exactly **two distinct positive"
+      }
+    },
+    {
+      "id": "short-3",
+      "bucket": "short",
+      "input_tokens": 27,
+      "match": false,
+      "first_divergence": 80,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 80,
+      "engine_seconds": 8.94,
+      "at_divergence": {
+        "engine_token": 66963,
+        "hf_token": 25,
+        "engine_top2": {
+          "ids": [
+            66963,
+            25
+          ],
+          "logits": [
+            22.625,
+            22.5
+          ],
+          "margin": 0.125
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            66963,
+            25
+          ],
+          "logits": [
+            22.625,
+            22.5
+          ],
+          "margin": 0.125
+        },
+        "hf_margin_with_cache": 0.0,
+        "engine_text": ":**  \nSubject: Lunch on Friday \u2013",
+        "hf_text": ":**\n\nSubject: Lunch on Friday \u2013"
+      }
+    },
+    {
+      "id": "short-4",
+      "bucket": "short",
+      "input_tokens": 25,
+      "match": false,
+      "first_divergence": 39,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 9,
+      "engine_seconds": 8.86,
+      "at_divergence": {
+        "engine_token": 5306,
+        "hf_token": 7761,
+        "engine_top2": {
+          "ids": [
+            5306,
+            7761
+          ],
+          "logits": [
+            16.375,
+            16.375
+          ],
+          "margin": 0.0
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            5306,
+            7761
+          ],
+          "logits": [
+            16.375,
+            16.375
+          ],
+          "margin": 0.0
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": " internal clock (or \"time relay\")",
+        "hf_text": " cells begin to produce a chemical called **"
+      }
+    },
+    {
+      "id": "short-5",
+      "bucket": "short",
+      "input_tokens": 25,
+      "match": false,
+      "first_divergence": 140,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 88,
+      "engine_seconds": 9.09,
+      "at_divergence": {
+        "engine_token": 151643,
+        "hf_token": 151644,
+        "engine_top2": {
+          "ids": [
+            151643,
+            151644
+          ],
+          "logits": [
+            27.375,
+            27.25
+          ],
+          "margin": 0.125
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            151643,
+            151644
+          ],
+          "logits": [
+            27.375,
+            27.25
+          ],
+          "margin": 0.125
+        },
+        "hf_margin_with_cache": 0.5,
+        "engine_text": "<|endoftext|># The largest number in the list",
+        "hf_text": "<|im_start|>\n<|endoftext|># Question\nWhat is"
+      }
+    },
+    {
+      "id": "short-6",
+      "bucket": "short",
+      "input_tokens": 27,
+      "match": false,
+      "first_divergence": 29,
+      "hf_min_margin": 0.0625,
+      "hf_min_margin_step": 29,
+      "engine_seconds": 9.11,
+      "at_divergence": {
+        "engine_token": 2266,
+        "hf_token": 990,
+        "engine_top2": {
+          "ids": [
+            2266,
+            990
+          ],
+          "logits": [
+            14.9375,
+            14.875
+          ],
+          "margin": 0.0625
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            2266,
+            990
+          ],
+          "logits": [
+            14.9375,
+            14.875
+          ],
+          "margin": 0.0625
+        },
+        "hf_margin_with_cache": 0.0625,
+        "engine_text": " context of the question is not considered here",
+        "hf_text": " use of the word \"error\" in"
+      }
+    },
+    {
+      "id": "short-7",
+      "bucket": "short",
+      "input_tokens": 29,
+      "match": false,
+      "first_divergence": 37,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 43,
+      "engine_seconds": 9.37,
+      "at_divergence": {
+        "engine_token": 1233,
+        "hf_token": 24051,
+        "engine_top2": {
+          "ids": [
+            1233,
+            24051
+          ],
+          "logits": [
+            19.625,
+            19.625
+          ],
+          "margin": 0.0
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            1233,
+            24051
+          ],
+          "logits": [
+            19.625,
+            19.625
+          ],
+          "margin": 0.0
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": "Boil water** in a pot or",
+        "hf_text": "Choose a tea bag or loose leaves**"
+      }
+    },
+    {
+      "id": "medium-0",
+      "bucket": "medium",
+      "input_tokens": 246,
+      "match": false,
+      "first_divergence": 113,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 11,
+      "engine_seconds": 22.95,
+      "at_divergence": {
+        "engine_token": 37326,
+        "hf_token": 25693,
+        "engine_top2": {
+          "ids": [
+            37326,
+            25693
+          ],
+          "logits": [
+            19.0,
+            18.875
+          ],
+          "margin": 0.125
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            37326,
+            25693
+          ],
+          "logits": [
+            19.0,
+            18.875
+          ],
+          "margin": 0.125
+        },
+        "hf_margin_with_cache": 0.0,
+        "engine_text": "Frank Headlam, a senior commander in",
+        "hf_text": "Air Vice Marshal Frank Headlam, CB"
+      }
+    },
+    {
+      "id": "medium-1",
+      "bucket": "medium",
+      "input_tokens": 251,
+      "match": false,
+      "first_divergence": 77,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 51,
+      "engine_seconds": 20.38,
+      "at_divergence": {
+        "engine_token": 990,
+        "hf_token": 10431,
+        "engine_top2": {
+          "ids": [
+            990,
+            10431
+          ],
+          "logits": [
+            23.375,
+            23.375
+          ],
+          "margin": 0.0
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            990,
+            10431
+          ],
+          "logits": [
+            23.375,
+            23.375
+          ],
+          "margin": 0.0
+        },
+        "hf_margin_with_cache": 0.25,
+        "engine_text": " use in the Upper Peninsula in 1",
+        "hf_text": " usage in the Upper Peninsula in 1"
+      }
+    },
+    {
+      "id": "medium-2",
+      "bucket": "medium",
+      "input_tokens": 241,
+      "match": false,
+      "first_divergence": 118,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 64,
+      "engine_seconds": 19.49,
+      "at_divergence": {
+        "engine_token": 1657,
+        "hf_token": 264,
+        "engine_top2": {
+          "ids": [
+            1657,
+            264
+          ],
+          "logits": [
+            22.0,
+            21.875
+          ],
+          "margin": 0.125
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            1657,
+            264
+          ],
+          "logits": [
+            22.0,
+            21.875
+          ],
+          "margin": 0.125
+        },
+        "hf_margin_with_cache": 0.0,
+        "engine_text": " many animals and plants. The west side",
+        "hf_text": " a lot of wildlife. The west side"
+      }
+    },
+    {
+      "id": "medium-3",
+      "bucket": "medium",
+      "input_tokens": 244,
+      "match": true,
+      "first_divergence": null,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 29,
+      "engine_seconds": 19.42
+    },
+    {
+      "id": "medium-4",
+      "bucket": "medium",
+      "input_tokens": 254,
+      "match": false,
+      "first_divergence": 73,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 105,
+      "engine_seconds": 20.14,
+      "at_divergence": {
+        "engine_token": 3259,
+        "hf_token": 22561,
+        "engine_top2": {
+          "ids": [
+            3259,
+            9027
+          ],
+          "logits": [
+            18.375,
+            18.375
+          ],
+          "margin": 0.0
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            3259,
+            9027
+          ],
+          "logits": [
+            18.375,
+            18.375
+          ],
+          "margin": 0.0
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": " making it a notable piece of American music",
+        "hf_text": " suggesting its importance in preserving or reflecting the"
+      }
+    },
+    {
+      "id": "medium-5",
+      "bucket": "medium",
+      "input_tokens": 251,
+      "match": false,
+      "first_divergence": 139,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 102,
+      "engine_seconds": 20.05,
+      "at_divergence": {
+        "engine_token": 374,
+        "hf_token": 553,
+        "engine_top2": {
+          "ids": [
+            374,
+            553
+          ],
+          "logits": [
+            19.875,
+            19.875
+          ],
+          "margin": 0.0
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            374,
+            553
+          ],
+          "logits": [
+            19.875,
+            19.875
+          ],
+          "margin": 0.0
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": " is a dance track.  \nB.",
+        "hf_text": " by Madonna  \nB. The song \""
+      }
+    },
+    {
+      "id": "long-0",
+      "bucket": "long",
+      "input_tokens": 1005,
+      "match": false,
+      "first_divergence": 16,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 64,
+      "engine_seconds": 103.7,
+      "at_divergence": {
+        "engine_token": 429,
+        "hf_token": 24891,
+        "engine_top2": {
+          "ids": [
+            429,
+            24891
+          ],
+          "logits": [
+            22.25,
+            22.25
+          ],
+          "margin": 0.0
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            24891,
+            429
+          ],
+          "logits": [
+            22.25,
+            22.125
+          ],
+          "margin": 0.125
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": " that replaced an older, three-level clo",
+        "hf_text": " replacing an older, 196"
+      }
+    },
+    {
+      "id": "long-1",
+      "bucket": "long",
+      "input_tokens": 1022,
+      "match": false,
+      "first_divergence": 191,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 9,
+      "engine_seconds": 153.86,
+      "at_divergence": {
+        "engine_token": 382,
+        "hf_token": 448,
+        "engine_top2": {
+          "ids": [
+            382,
+            448
+          ],
+          "logits": [
+            19.5,
+            19.5
+          ],
+          "margin": 0.0
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            382,
+            448
+          ],
+          "logits": [
+            19.625,
+            19.625
+          ],
+          "margin": 0.0
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": ".\n\n7. **Family Background**: He",
+        "hf_text": " with medical records.\n\n7. **Family"
+      }
+    },
+    {
+      "id": "long-2",
+      "bucket": "long",
+      "input_tokens": 1013,
+      "match": false,
+      "first_divergence": 44,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 44,
+      "engine_seconds": 85.69,
+      "at_divergence": {
+        "engine_token": 13,
+        "hf_token": 11,
+        "engine_top2": {
+          "ids": [
+            13,
+            11
+          ],
+          "logits": [
+            21.25,
+            21.125
+          ],
+          "margin": 0.125
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            13,
+            11
+          ],
+          "logits": [
+            21.25,
+            21.125
+          ],
+          "margin": 0.125
+        },
+        "hf_margin_with_cache": 0.0,
+        "engine_text": ". The highest point in the mountains is",
+        "hf_text": ", which means they are part of a"
+      }
+    },
+    {
+      "id": "long-3",
+      "bucket": "long",
+      "input_tokens": 987,
+      "match": false,
+      "first_divergence": 66,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 26,
+      "engine_seconds": 80.51,
+      "at_divergence": {
+        "engine_token": 33975,
+        "hf_token": 16,
+        "engine_top2": {
+          "ids": [
+            33975,
+            16
+          ],
+          "logits": [
+            18.75,
+            18.375
+          ],
+          "margin": 0.375
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            33975,
+            16
+          ],
+          "logits": [
+            18.875,
+            18.5
+          ],
+          "margin": 0.375
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": "Human Resources**  \n**Question 1",
+        "hf_text": "1. What is the common name of"
+      }
+    },
+    {
+      "id": "long-4",
+      "bucket": "long",
+      "input_tokens": 1010,
+      "match": false,
+      "first_divergence": 80,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 64,
+      "engine_seconds": 79.22,
+      "at_divergence": {
+        "engine_token": 13656,
+        "hf_token": 42463,
+        "engine_top2": {
+          "ids": [
+            13656,
+            42463
+          ],
+          "logits": [
+            17.0,
+            17.0
+          ],
+          "margin": 0.0
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            42463,
+            13656
+          ],
+          "logits": [
+            17.125,
+            17.0
+          ],
+          "margin": 0.125
+        },
+        "hf_margin_with_cache": 0.125,
+        "engine_text": " historical and architectural significance. This makes it",
+        "hf_text": " architectural and historical significance. This makes it"
+      }
+    },
+    {
+      "id": "long-5",
+      "bucket": "long",
+      "input_tokens": 1004,
+      "match": false,
+      "first_divergence": 172,
+      "hf_min_margin": 0.0,
+      "hf_min_margin_step": 172,
+      "engine_seconds": 80.24,
+      "at_divergence": {
+        "engine_token": 518,
+        "hf_token": 11,
+        "engine_top2": {
+          "ids": [
+            518,
+            11
+          ],
+          "logits": [
+            20.75,
+            20.625
+          ],
+          "margin": 0.125
+        },
+        "hf_top2_no_cache": {
+          "ids": [
+            11,
+            518
+          ],
+          "logits": [
+            20.625,
+            20.625
+          ],
+          "margin": 0.0
+        },
+        "hf_margin_with_cache": 0.0,
+        "engine_text": " at the time. The team was undefeated",
+        "hf_text": ", and they were undefeated at home until"
+      }
+    }
+  ]
+}

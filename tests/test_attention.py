@@ -1,7 +1,8 @@
 """engine.attention.attention vs. HF Qwen3Attention (eager), with real checkpoint weights.
 
 Same input, weights, RoPE tables and causal mask on both sides. fp32 checks the
-logic with assert_close defaults; bf16 is skipped until benchmarking.
+logic with assert_close defaults. bf16 checks that the precision choices match
+HF (fp32 softmax, cast back before @ v): nearly all elements bit-identical.
 """
 
 from __future__ import annotations
@@ -95,9 +96,20 @@ def test_attention_is_causal(device, config, get_weight):
     assert not torch.allclose(out[5:], out2[5:])
 
 
-@pytest.mark.skip(reason="enable before benchmarking: decide the softmax-precision question in engine/attention.py first")
+MIN_IDENTICAL = 0.999  # bf16: fraction of output elements bit-identical to HF
+
+
 @pytest.mark.parametrize("seq", SEQS)
 @pytest.mark.parametrize("layer", LAYERS)
 def test_attention_bf16(layer, seq, device, config, get_weight):
+    """Same rule as test_rms_norm_bf16: nearly all elements bit-identical to HF.
+
+    Note (measured 2026-12-02): PyTorch's bf16 softmax already computes in fp32
+    and rounds once, on MPS and CPU, so dropping the explicit fp32 softmax does
+    not change results and this test cannot catch it. It does catch other
+    precision differences (e.g. fp32 scores, extra or misplaced casts).
+    """
     out, expected = run_case(layer, seq, torch.bfloat16, device, config, get_weight)
+    identical = (out == expected).float().mean().item()
+    assert identical >= MIN_IDENTICAL, f"only {identical:.2%} of elements bit-identical to HF"
     torch.testing.assert_close(out, expected)  # bf16 defaults: rtol=1.6e-2, atol=1e-5

@@ -1,7 +1,7 @@
 """engine.mlp.mlp vs. HF Qwen3MLP, with real checkpoint weights.
 
 Same input and weights on both sides. fp32 checks the logic with assert_close
-defaults; bf16 is skipped until benchmarking.
+defaults; bf16 uses the bf16 default tolerances.
 """
 
 from __future__ import annotations
@@ -63,7 +63,6 @@ def test_mlp_gate_and_up_not_interchangeable(device, config, get_weight):
     assert not torch.allclose(out, swapped)
 
 
-@pytest.mark.skip(reason="enable before benchmarking, with the rest of the bf16 tests")
 @pytest.mark.parametrize("seq", SEQS)
 @pytest.mark.parametrize("layer", LAYERS)
 def test_mlp_bf16(layer, seq, device, config, get_weight):

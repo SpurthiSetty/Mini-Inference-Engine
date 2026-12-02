@@ -1,0 +1,32 @@
+{
+  "kind": "perplexity",
+  "git_commit": "72d772a",
+  "model": {
+    "repo": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "dataset": {
+    "repo": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "file": "wikitext-2-raw-v1/test-00000-of-00001.parquet"
+  },
+  "dtype": "bf16",
+  "device": "mps",
+  "torch": "2.14.1",
+  "timestamp": "20261202-024620",
+  "settings": {
+    "num_tokens": 32768,
+    "window": 2048,
+    "stride": 512,
+    "windows": 61
+  },
+  "engine": {
+    "perplexity": 17.28032827594039,
+    "scored_tokens": 32767,
+    "seconds": 87.83566983405035
+  },
+  "hf": {
+    "perplexity": 17.26653448741663,
+    "seconds": 111.73914624995086
+  }
+}

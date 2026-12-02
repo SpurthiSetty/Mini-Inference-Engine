@@ -71,8 +71,14 @@ def attention(
     Stage 1 has no KV cache: every call recomputes from position 0. Stage 2 adds
     `start` and cached keys/values.
 
-    Open question (decide before the bf16 test): HF computes the softmax in fp32
-    and casts back (eager_attention_forward, dtype=torch.float32). Do you?
+    Precision (decided 2026-12-02, matches HF eager_attention_forward): scores
+    stay in x's dtype; the softmax runs in fp32 and its output is cast back to
+    x's dtype before @ v. fp32 scores (upcasting q, k before the matmul) would
+    be more precise than HF but no longer comparable bit-for-bit; deferred as
+    a possible experiment. Dividing by sqrt(head_dim) vs HF's * scaling gave
+    bit-identical bf16 output (measured), so it was left as is. PyTorch's bf16
+    softmax already computes internally in fp32 (measured, MPS and CPU), so the
+    explicit upcast guarantees the behavior rather than changing results here.
     """
 
     seq = x.shape[0]
@@ -100,8 +106,8 @@ def attention(
     att_num = q_att @ k_att_group.transpose(1, 2) # [16, seq, seq]
     scores = att_num / math.sqrt(head_dim)
     mask = torch.tril(torch.ones(seq, seq, device=x.device)) # makes upper triangle all 0s 
-    w = scores.masked_fill_(mask == 0, float("-inf")) # [16, seq, seq] will it automatically apply it to the last 2 dimentions? 1st is batch
-    att_head = torch.softmax(w, dim=-1) @ v_att_group # [16, seq, 128]
+    w = scores.masked_fill_(mask == 0, float("-inf")).to(torch.float32) # [16, seq, seq] will it automatically apply it to the last 2 dimentions? 1st is batch
+    att_head = torch.softmax(w, dim=-1).to(x.dtype) @ v_att_group # [16, seq, 128]
     att_head = att_head.transpose(0,1)
     att_full = torch.reshape(att_head, (seq, -1)) # [seq, 2048]
     output = att_full @ o_proj.T #[seq, 1024]

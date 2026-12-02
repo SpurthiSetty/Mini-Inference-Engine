@@ -61,7 +61,7 @@ Bandwidth utilization = (decode tok/s x bytes read per token) / peak memory band
 
 | # | Stage | Correctness gate | Performance metrics | Prediction (fill in first) | Result | Done |
 |---|-------|------------------|---------------------|---------------------------|--------|------|
-| 1 | Baseline forward pass + generation loop | Logits match HF on identical inputs, max-abs-diff < TODO (set after measuring fp32 and bf16 runs); greedy outputs match HF on the prompt set, with any divergence explained by near-tied tokens | prefill tok/s, decode tok/s, time-to-first-token, peak memory | TODO | | [ ] |
+| 1 | Baseline forward pass + generation loop | Logits match HF on identical inputs: fp32 within rtol 1e-3 / atol 1e-4 (measured max-abs-diff 6.4e-5), bf16 max-abs-diff <= 2.0 on every prompt (measured: short/medium bit-identical, ~1000-token prompts up to 1.7 from the CPU-built RoPE table, explained in notes/stage1-baseline.md); greedy outputs match HF on the prompt set, with any divergence explained by near-tied tokens | prefill tok/s, decode tok/s, time-to-first-token, peak memory | TODO | | [ ] |
 | 2 | KV cache | Output identical to the no-cache version | decode tok/s vs. sequence length, KV bytes/token | TODO (derive KV bytes/token from the model config) | | [ ] |
 | 3 | int8 quantization | Perplexity delta vs. bf16 on WikiText-2 < TODO; small task eval | model size, decode tok/s, memory | TODO (estimate speedup from bytes moved) | | [ ] |
 | 4 | Profiling | n/a | time per op, achieved memory bandwidth vs. hardware peak (roofline) | TODO: which op dominates decode? | | [ ] |

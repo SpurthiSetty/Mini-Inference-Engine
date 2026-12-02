@@ -1,7 +1,7 @@
 """engine.decoder.decoder_layer vs. HF Qwen3DecoderLayer (eager), with real checkpoint weights.
 
 Weights come from the test fixture, not engine.loader, so a loader bug can't
-show up here. bf16 is skipped until benchmarking.
+show up here. bf16 uses the bf16 default tolerances.
 
 fp32 tolerance: rtol=1e-3, atol=1e-4 instead of the defaults. Layer 27 outputs
 reach ~1292 (a massive-activation channel), where fp32 spacing is 1.2e-4, so
@@ -63,7 +63,6 @@ def test_decoder_layer_fp32(layer_idx, seq, device, config, get_weight):
     torch.testing.assert_close(out, expected, **FP32_TOL)
 
 
-@pytest.mark.skip(reason="enable before benchmarking, with the rest of the bf16 tests")
 @pytest.mark.parametrize("seq", SEQS)
 @pytest.mark.parametrize("layer_idx", LAYERS)
 def test_decoder_layer_bf16(layer_idx, seq, device, config, get_weight):
