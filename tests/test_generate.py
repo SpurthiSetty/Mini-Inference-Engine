@@ -1,4 +1,4 @@
-"""engine.generate.generate vs. HF Qwen3ForCausalLM.generate (greedy), both fp32 eager.
+"""engine.generate (generate + stream_generate) vs. HF Qwen3ForCausalLM.generate (greedy), both fp32 eager.
 
 Prompts go through the chat template with thinking off, as in the benchmark.
 HF decodes with its KV cache and the engine re-runs the full sequence, so the
@@ -15,7 +15,7 @@ from transformers import Qwen3ForCausalLM
 
 import engine.generate as generate_module
 from engine.engine import MODEL_REPO, MODEL_REVISION, STOP_IDS, encode_chat, load_engine
-from engine.generate import generate
+from engine.generate import generate, stream_generate
 
 NEW_TOKENS = 32
 PROMPTS = [
@@ -89,17 +89,27 @@ def test_stops_at_stop_id_inclusive(eng, hf_model, device):
     assert len(out) < NEW_TOKENS
 
 
-def test_context_limit_raises_before_any_forward(eng, device, monkeypatch):
-    """prompt + max_new_tokens past the RoPE table must fail up front, not partway through."""
+@pytest.fixture
+def forbid_forward(monkeypatch):
+    """Make any model() call inside engine.generate fail the test."""
 
     def no_forward(*args, **kwargs):
-        raise AssertionError("model() was called before the context check")
+        raise AssertionError("model() was called")
 
     monkeypatch.setattr(generate_module, "model", no_forward)
+
+
+@pytest.mark.parametrize("fn", [stream_generate, generate], ids=["stream_generate", "generate"])
+def test_context_limit_raises_at_call(fn, eng, device, forbid_forward):
+    """prompt + max_new_tokens past the RoPE table must fail at the call itself.
+
+    stream_generate is NOT iterated here: the ValueError has to come from the
+    call, before any forward pass (a lazy check would pass silently).
+    """
     short_cos, short_sin = eng["cos"][:64], eng["sin"][:64]
     prompt_ids = torch.zeros(60, dtype=torch.long, device=device)
     with pytest.raises(ValueError):
-        generate(
+        fn(
             prompt_ids,
             eng["weights"],
             short_cos,
@@ -108,3 +118,25 @@ def test_context_limit_raises_before_any_forward(eng, device, monkeypatch):
             max_new_tokens=8,
             stop_ids=None,
         )
+
+
+def test_stream_generate_call_does_no_forward(eng, device, forbid_forward):
+    """A valid call only validates; prefill must wait for the first next() (TTFT definition)."""
+    prompt_ids = torch.zeros(8, dtype=torch.long, device=device)
+    stream = stream_generate(
+        prompt_ids, eng["weights"], eng["cos"], eng["sin"], eng["config"],
+        max_new_tokens=4, stop_ids=None,
+    )
+    with pytest.raises(AssertionError, match="model\\(\\) was called"):
+        next(stream)
+
+
+def test_stream_matches_generate(eng, device):
+    """Streaming and collected outputs are the same ids, yielded as Python ints."""
+    prompt_ids = prompt_tensor(eng, "What is 2+2? Reply with just the number.", device)
+    args = (prompt_ids, eng["weights"], eng["cos"], eng["sin"], eng["config"])
+    streamed = list(stream_generate(*args, max_new_tokens=NEW_TOKENS, stop_ids=STOP_IDS))
+    collected = generate(*args, max_new_tokens=NEW_TOKENS, stop_ids=STOP_IDS)
+
+    assert all(type(t) is int for t in streamed)
+    assert streamed == collected
