@@ -71,6 +71,27 @@ At every divergence the top-2 margin was <= 0.5 (8 of 19 were exact ties, 0.000)
 
 Perplexity, bf16 (WikiText-2 test, first 32,768 tokens, window 2048, stride 512): engine 17.2803, HF 17.2665 (+0.08%). bench/results/stage1-perplexity-bf16-20261202-024620.json
 
+Benchmark, bf16: bench/results/stage1-benchmark-bf16-20261202-031830.json (commit 48acc79, M5 Pro, MPS)
+Medians per bucket over prompts whose 10 runs were stable (max/min total time < 1.15). Unstable, excluded from
+the table: short-7, medium-0, medium-1, medium-2 (consecutive, runs varied 2.6-3.3x) and long-4 (1.4x);
+long-5 was stable but ~35% slower than long-0..3 (TTFT 423 ms). Cause unknown (other load on the Mac or thermal).
+
+| Metric | Predicted | Actual | Gap explained? |
+|--------|-----------|--------|----------------|
+| Decode tok/s, early (short) | ~65 | 55.3 (~18 ms/step) | Partly. Same gap as the other row: at ~27-60 tokens TTFT and an early decode step do the same work (1/17.4 ms = 57 tok/s), and the quadratic attention terms are negligible (scores ~29 KB), so the miss is in the cost model's two terms (~18 ms actual vs 15.4 ms). Least trusted: 6 us/launch (a guess), then 275 GB/s (peak, rarely reached), then the 1,860-op count (counted from code but attention was undercounted, 36 vs ~43). Each could cover ~half or more of the ~2.5 ms: undercount 7 x 28 x 6 us ~ 1.2 ms; ~200 GB/s -> 6.0 vs 4.4 ms (+1.6 ms); or ~6.6 us/launch. End-to-end timing cannot separate them; Stage 4 profiling can. |
+| Decode late vs early (short) | large slowdown | 19.2 vs 55.3: 2.9x slower (~52 ms/step at ~280 tokens) | Yes. Without a KV cache every new token re-processes the whole sequence, so each token costs more than the previous one: a decode step at length L is a TTFT on an L-token prompt. Numbers: late short step (~280 tok) ~52 ms vs medium TTFT (~250 tok) ~51 ms; long early decode 3.5-3.9 tok/s vs 1/TTFT = 3.6-3.9 (prefill tok/s 3,755 counts tokens processed, decode tok/s counts tokens produced). |
+| TTFT, short (~27 tok) | ~15 ms | 17.4 ms | See early-decode row (same forward pass at ~27 tokens). |
+| TTFT, long (~1005 tok) | ~150 ms | 268 ms (15x short) | Yes. Time per token does not stay constant as sequence length grows. Memory read/written in attention grows quadratically with seq because of the [16, seq, seq] scores tensor, and the two attention matmuls produce/consume that shape, so their FLOPs grow quadratically too. Numbers: short->medium slope 0.15 ms/token predicts ~165 ms at 1005; scores traffic 32 B/element x 16 x seq^2 x 28 layers = 14.5 GB / 275 GB/s ~ 52 ms; attention matmuls 2.3e11 FLOP / ~8 TFLOP/s ~ 29 ms; total ~246 ms vs 268 measured (rest: softmax multi-pass, below-peak bandwidth, mask). At seq 250 the same terms are only ~3 + ~2 ms, hidden in the slope. |
+| Decode tok/s overall (short / medium / long) | - | 28.6 / 12.6 / 3.1 | |
+| Prefill tok/s (short / medium / long) | - | 1,545 / 4,834 / 3,755 | |
+| Memory, driver_allocated after runs (short / medium / long) | - | 2.17 / 2.17 / 5.19 GiB | |
+
 ## What surprised me
+- How quickly everything gets more expensive as sequence length grows, especially with no KV cache:
+  ~17 ms per forward pass at ~27 tokens, ~51 ms at ~250, ~268 ms at ~1005; decode on a long prompt drops to ~3.5 tok/s.
 
 ## What I can now explain without notes
+- The exact steps a token goes through in a forward pass.
+- What prefill and decode speed are and how to measure them (TTFT includes prefill; prefill tok/s counts tokens
+  processed, decode tok/s counts tokens produced; without a KV cache a decode step at length L costs a prefill of length L).
+- The mechanics of RMSNorm, attention and RoPE.
